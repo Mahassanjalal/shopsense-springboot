@@ -39,5 +39,5 @@ git clone https://github.com/MrHassanKhan/shop-backend.git
 
 ## Conclusion
 
-Congratulations! You've successfully installed and set up your Spring Boot project using Spring Tool Suite. You can now consume APIs with [Angular Frontend](https://github.com/hassanmahfuj/ShopSense-Angular).
+Congratulations! You've successfully installed and set up your Spring Boot project using Spring Tool Suite. You can now consume APIs with [Angular Frontend](https://github.com/MrHassanKhan/shop-frontend).
    
