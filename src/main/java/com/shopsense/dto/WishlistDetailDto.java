@@ -9,11 +9,11 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class WishlistDetail {
+public class WishlistDetailDto {
 	private int customerId;
 	private int productId;
 	private String title;
 	private String thumbnailUrl;
-	private double salePrice;
+	private String salePrice;
 	private String stockStatus;
 }

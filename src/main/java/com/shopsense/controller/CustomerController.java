@@ -2,8 +2,8 @@ package com.shopsense.controller;
 
 import java.util.List;
 
+import com.shopsense.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,14 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.shopsense.dao.CustomerDA;
 import com.shopsense.dto.AuthRequest;
 import com.shopsense.dto.AuthResponse;
-import com.shopsense.model.CartItem;
-import com.shopsense.model.Customer;
-import com.shopsense.model.Order;
-import com.shopsense.model.OrderDetails;
-import com.shopsense.model.Product;
+import com.shopsense.model.CartItemDto;
 import com.shopsense.service.AuthService;
 
-@CrossOrigin(origins = "*")
 @RestController
 public class CustomerController {
 
@@ -39,38 +34,33 @@ public class CustomerController {
 	}
 
 	@PostMapping(value = "/customer/signup")
-	public Customer signup(@RequestBody Customer a) {
-		CustomerDA d = new CustomerDA();
-		return d.signup(a);
+	public CustomerDto signup(@RequestBody CustomerDto a) {
+		return da.signup(a);
 	}
 
 	@GetMapping(value = "/customer/{customerId}")
-	public Customer getCustomer(@PathVariable int customerId) {
+	public CustomerDto getCustomer(@PathVariable int customerId) {
 		return da.getCustomer(customerId);
 	}
 
 	@GetMapping(value = "/product/{productId}")
-	public Product getProduct(@PathVariable("productId") int productId) {
-		CustomerDA d = new CustomerDA();
-		return d.getProduct(productId);
+	public ProductDto getProduct(@PathVariable("productId") int productId) {
+		return da.getProduct(productId);
 	}
 
 	@GetMapping(value = "/products")
-	public List<Product> getProducts() {
-		CustomerDA d = new CustomerDA();
-		return d.getProducts();
+	public List<ProductDto> getProducts() {
+		return da.getProducts();
 	}
 
 	@PostMapping(value = "/customer/cart")
-	public CartItem addToCart(@RequestBody CartItem a) {
-		CustomerDA d = new CustomerDA();
-		return d.addToCart(a);
+	public CartItemDto addToCart(@RequestBody CartItemDto a) {
+		return da.addToCart(a);
 	}
 
 	@PutMapping(value = "/customer/cart")
-	public boolean updateCart(@RequestBody CartItem a) {
-		CustomerDA d = new CustomerDA();
-		return d.updateCart(a);
+	public boolean updateCart(@RequestBody CartItemDto a) {
+		return da.updateCart(a);
 	}
 
 	@DeleteMapping(value = "/customer/cart")
@@ -78,28 +68,29 @@ public class CustomerController {
 		return da.removeFromCart(id);
 	}
 
+
 	@GetMapping(value = "/customer/cart")
-	public List<CartItem> getCartItems(@RequestParam int id) {
+	public List<CartItemDto> getCartItems(@RequestParam int id) {
 		return da.getCartItems(id);
 	}
 
 	@PostMapping(value = "/customer/order")
-	public Order placeOrder(@RequestBody Order a) {
+	public OrderDto placeOrder(@RequestBody OrderDto a) {
 		return da.placeOrder(a);
 	}
 
 	@GetMapping(value = "/customer/orders")
-	public List<Order> getOrders(@RequestParam int id) {
+	public List<OrderDto> getOrders(@RequestParam int id) {
 		return da.getOrders(id);
 	}
 
 	@GetMapping(value = "/customer/order")
-	public Order getOrder(@RequestParam int id) {
+	public OrderDto getOrder(@RequestParam int id) {
 		return da.getOrder(id);
 	}
 
 	@GetMapping(value = "/customer/track")
-	public OrderDetails trackOrder(@RequestParam int id) {
+	public OrderDetailsDto trackOrder(@RequestParam int id) {
 		return da.trackOrder(id);
 	}
 
@@ -109,12 +100,12 @@ public class CustomerController {
 	}
 
 	@GetMapping(value = "/search")
-	public List<Product> searchProducts(@RequestParam String q) {
+	public List<ProductDto> searchProducts(@RequestParam String q) {
 		return da.searchProducts(q);
 	}
 
 	@PostMapping(value = "/customer/send-code")
-	public boolean sendVerificationCode(@RequestBody Customer a) {
+	public boolean sendVerificationCode(@RequestBody CustomerDto a) {
 		return da.sendVerificationCode(a);
 	}
 

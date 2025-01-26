@@ -12,4 +12,5 @@ public class ShopSenseApplication {
 		SpringApplication.run(ShopSenseApplication.class, args);
 	}
 
+
 }

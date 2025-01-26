@@ -9,12 +9,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
-
 	@ExceptionHandler(value = Exception.class)
 	public ResponseEntity<HashMap<String, String>> handleAllException(Exception e) {
 		HashMap<String, String> m = new HashMap<>();
 		m.put("status", "error");
-		m.put("message", e.toString());
-		return new ResponseEntity<HashMap<String, String>>(m, HttpStatus.OK);
+		m.put("message", e.getMessage());
+		m.put("stackTrace", e.getStackTrace().toString());
+		return new ResponseEntity<HashMap<String, String>>(m, HttpStatus.INTERNAL_SERVER_ERROR);
 	}
 }

@@ -48,6 +48,9 @@ public class AuthService {
 	public AuthResponse sellerLogin(AuthRequest a) {
 		authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(a.getEmail(), a.getPassword()));
 		var user = sellerDA.findByEmail(a.getEmail());
+		if(user == null) {
+			throw new RuntimeException("User not found");
+		}
 		var token = jwtService.generateToken(user);
 		user.setPassword(null);
 		return AuthResponse.builder().status("success").token(token).user(user).build();

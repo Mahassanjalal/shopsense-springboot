@@ -9,7 +9,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @Getter
 @Setter
-public class Coupon {
+public class CouponDto {
 	int id;
 	String couponCode;
 	int couponValue;

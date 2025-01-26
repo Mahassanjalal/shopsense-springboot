@@ -1,17 +1,9 @@
 package com.shopsense.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-public class Product {
+@Data
+public class ProductDto {
 	int id;
 	String title;
 	String thumbnailUrl;

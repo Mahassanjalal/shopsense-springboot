@@ -2,8 +2,8 @@ package com.shopsense.controller;
 
 import java.util.List;
 
+import com.shopsense.dao.SellerDA;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,14 +15,13 @@ import com.shopsense.dao.AdminDA;
 import com.shopsense.dto.AuthRequest;
 import com.shopsense.dto.AuthResponse;
 import com.shopsense.dto.StatusUpdate;
-import com.shopsense.model.Customer;
-import com.shopsense.model.Order;
-import com.shopsense.model.OrderDetails;
-import com.shopsense.model.Product;
-import com.shopsense.model.Seller;
+import com.shopsense.model.CustomerDto;
+import com.shopsense.model.OrderDto;
+import com.shopsense.model.OrderDetailsDto;
+import com.shopsense.model.ProductDto;
+import com.shopsense.model.SellerDto;
 import com.shopsense.service.AuthService;
 
-@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 public class AdminController {
 
@@ -38,17 +37,17 @@ public class AdminController {
 	}
 
 	@GetMapping(value = "/admin/products")
-	public List<Product> getAllProducts() {
+	public List<ProductDto> getAllProducts() {
 		return da.getAllProducts();
 	}
 
 	@PutMapping(value = "/admin/product")
-	public Product updateProduct(@RequestBody Product a) {
+	public ProductDto updateProduct(@RequestBody ProductDto a) {
 		return da.updateProduct(a);
 	}
 
 	@GetMapping(value = "/admin/sellers")
-	public List<Seller> getAllSellers() {
+	public List<SellerDto> getAllSellers() {
 		return da.getAllSellers();
 	}
 
@@ -58,7 +57,7 @@ public class AdminController {
 	}
 
 	@GetMapping(value = "/admin/customers")
-	public List<Customer> getAllCustomers() {
+	public List<CustomerDto> getAllCustomers() {
 		return da.getAllCustomers();
 	}
 
@@ -68,22 +67,22 @@ public class AdminController {
 	}
 
 	@GetMapping(value = "/admin/orders")
-	public List<Order> getOrders() {
+	public List<OrderDto> getOrders() {
 		return da.getOrders();
 	}
 
 	@GetMapping(value = "/admin/order")
-	public Order getOrder(@RequestParam("orderid") int orderId) {
+	public OrderDto getOrder(@RequestParam("orderid") int orderId) {
 		return da.getOrder(orderId);
 	}
 
 	@PutMapping(value = "/admin/order")
-	public boolean updateOrder(@RequestBody OrderDetails p) {
+	public boolean updateOrder(@RequestBody OrderDetailsDto p) {
 		return da.updateOrder(p);
 	}
 
 	@GetMapping(value = "/admin/orders/shipped")
-	public List<Order> getShippedOrders() {
+	public List<OrderDto> getShippedOrders() {
 		return da.getShippedOrders();
 	}
 }

@@ -20,7 +20,7 @@ public class AuthProvider implements AuthenticationProvider {
 		String username = authentication.getName();
 		String password = authentication.getCredentials().toString();
 		UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-		if (password.equals(userDetails.getPassword())) {
+		if (userDetails != null && password.equals(userDetails.getPassword())) {
 			return new UsernamePasswordAuthenticationToken(username, password, userDetails.getAuthorities());
 		} else {
 			throw new BadCredentialsException("Invalid credentials");

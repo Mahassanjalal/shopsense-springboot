@@ -1,8 +1,10 @@
 package com.shopsense.security;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -25,19 +27,25 @@ public class SecurityConfig {
 	
 	@Autowired
 	AuthProvider authProvider;
+
+	@Value("${app.cors.allowedOrigins}")
+	private ArrayList<String> allowedOrigins;
+	@Value("${app.cors.allowedMethods}")
+	private ArrayList<String> allowedMethods;
 	
 	@Bean
 	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		CorsConfiguration corsConfiguration = new CorsConfiguration();
         corsConfiguration.setAllowedHeaders(List.of("Authorization", "Cache-Control", "Content-Type"));
-        corsConfiguration.setAllowedOrigins(List.of("*"));
-        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PUT", "OPTIONS", "PATCH", "DELETE"));
+        corsConfiguration.setAllowedOrigins(allowedOrigins);
+		corsConfiguration.setAllowedMethods(allowedMethods);
+//        corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PUT", "OPTIONS", "PATCH", "DELETE"));
         corsConfiguration.setAllowCredentials(true);
         corsConfiguration.setExposedHeaders(List.of("Authorization"));
         
 		return http
 				.csrf(csrf -> csrf.disable())
-				.cors(Customizer.withDefaults())
+				.cors(cors -> cors.configurationSource(request -> corsConfiguration))
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(
