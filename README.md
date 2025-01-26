@@ -1,6 +1,4 @@
-# ShopSense Spring Boot Backend
-
-### This is a part of my another project [Multi-Vendor eCommerce Solution with Spring, Angular and Flutter](https://github.com/hassanmahfuj/Multi-Vendor-eCommerce-Solution-with-Spring-Angular-Flutter). You will find the complete project overview there.
+# Shop Spring Boot Backend
 
 ## Installation Guide
 
@@ -22,7 +20,7 @@ Before you begin, ensure that you have the following installed on your system:
 3. Clone the project repository using the following command:
 
 ```
-git clone https://github.com/hassanmahfuj/ShopSense-SpringBoot.git
+git clone https://github.com/MrHassanKhan/shop-backend.git
 ```
 
 ## Step 2: Import Project into STS
