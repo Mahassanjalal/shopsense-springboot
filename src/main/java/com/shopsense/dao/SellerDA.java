@@ -114,7 +114,7 @@ public class SellerDA {
 
 	public ProductDto createProduct(ProductDto a) {
 		Seller seller = sellerRepository.findById(a.getSellerId()).orElse(null);
-		Product product = ProductMapper.toEntity(a, seller);
+		Product product = ProductMapper.toEntity(a, seller, entityManager.getReference(Category.class, a.getCategoryId()));
 		productRepository.save(product);
 		return ProductMapper.toDto(product);
 //		try {
@@ -146,7 +146,7 @@ public class SellerDA {
 			// Check if the product exists
 			if (productRepository.existsById(p.getId())) {
 				// Save (update) the product
-				productRepository.save(ProductMapper.toEntity(p, sellerRepository.findById(p.getSellerId()).get()));
+				productRepository.save(ProductMapper.toEntity(p, sellerRepository.findById(p.getSellerId()).get(), entityManager.getReference(Category.class, p.getCategoryId())));
 				return true; // Successfully updated
 			} else {
 				return false; // Product not found
@@ -351,18 +351,18 @@ public class SellerDA {
 			}
 
 			// Send email notification about the status update
-			mailer.sendContentEmail(
-					"humahfuj@gmail.com",
-					"Order Status Changed",
-					"<h1>Update of your order status</h1>" +
-							"<h2>Your order #" + o.getOrderId() +
-							" is now " + o.getStatus() + "</h2>"
-			);
+//			mailer.sendContentEmail(
+//					"humahfuj@gmail.com",
+//					"Order Status Changed",
+//					"<h1>Update of your order status</h1>" +
+//							"<h2>Your order #" + o.getOrderId() +
+//							" is now " + o.getStatus() + "</h2>"
+//			);
+			return true;
 
 		} else {
 			return false;
 		}
-		return false;
 //		boolean success = false;
 //		try {
 //			pst = db.get().prepareStatement("UPDATE order_details SET status = ? WHERE order_details_id = ?");

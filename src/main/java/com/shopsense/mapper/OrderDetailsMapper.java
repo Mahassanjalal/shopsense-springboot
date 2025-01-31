@@ -1,6 +1,8 @@
 package com.shopsense.mapper;
 
+import com.shopsense.entity.Order;
 import com.shopsense.entity.OrderDetails;
+import com.shopsense.entity.Product;
 import com.shopsense.model.OrderDetailsDto;
 
 public class OrderDetailsMapper {
@@ -22,9 +24,12 @@ public class OrderDetailsMapper {
     }
 
     // Convert DTO to Entity
-    public static OrderDetails toEntity(OrderDetailsDto dto) {
+    public static OrderDetails toEntity(OrderDetailsDto dto, Order order, Product product) {
         OrderDetails item = new OrderDetails();
         item.setId(dto.getId());
+        item.setProduct(product);
+        item.setOrder(order);
+        item.setSeller(product.getSeller());
         // Set order, product, and seller separately in service layer
         item.setStoreName(dto.getStoreName());
         item.setProductName(dto.getProductName());

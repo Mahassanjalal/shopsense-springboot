@@ -35,8 +35,9 @@ public class Product {
     @Column(name = "sale_price")
     private String salePrice;
 
-    @Column(name = "category", nullable = false)
-    private String category;
+    @ManyToOne
+    @JoinColumn(name = "category", nullable = false)
+    private Category category;
 
     @Column(name = "stock_status", nullable = false)
     private String stockStatus;
@@ -50,4 +51,5 @@ public class Product {
     @ManyToOne // Many products can belong to one seller
     @JoinColumn(name = "seller_id", nullable = false) // Maps seller_id as a foreign key
     private Seller seller;
+
 }

@@ -11,6 +11,7 @@ public class ProductDto {
 	String regularPrice;
 	String salePrice;
 	String category;
+	int categoryId;
 	String stockStatus;
 	String stockCount;
 	int sellerId;

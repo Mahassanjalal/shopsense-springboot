@@ -46,7 +46,7 @@ public class AdminDA {
 	public ProductDto updateProduct(ProductDto a) {
 		if (productRepo.existsById(a.getId())) {
 			// Save (update) the product
-			productRepo.save(ProductMapper.toEntity(a, sellerRepo.findById(a.getSellerId()).get()));
+			productRepo.save(ProductMapper.toEntity(a, sellerRepo.findById(a.getSellerId()).get(), entityManager.getReference(Category.class, a.getCategoryId())));
 		}
 		return a;
 	}

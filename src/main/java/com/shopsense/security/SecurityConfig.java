@@ -47,13 +47,18 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable())
 				.cors(cors -> cors.configurationSource(request -> corsConfiguration))
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(
 								"/admin/login",
 								"/seller/login",
 								"/seller/signup",
 								"/customer/login",
-								"/customer/signup"
+								"/customer/signup",
+								"/swagger-ui.html",
+								"/swagger-ui/**",
+								"/v3/api-docs",
+								"/v3/api-docs/**"
 						).permitAll()
 						.requestMatchers("/admin/**").hasAuthority(Role.ADMIN.name())
 						.requestMatchers("/seller/**").hasAuthority(Role.SELLER.name())

@@ -55,8 +55,8 @@ public class Seller implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    @OneToMany(mappedBy = "seller", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Product> products; // One seller can have many products
+//    @OneToMany(mappedBy = "seller", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+//    private List<Product> products; // One seller can have many products
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

@@ -6,6 +6,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 
+import com.shopsense.exception.TokenExpiredException;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.security.SignatureException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -64,11 +67,30 @@ public class JwtService {
 	}
 
 	public Claims extractAllClaims(String token) {
-		return Jwts.parserBuilder().setSigningKey(getSignInKey()).build().parseClaimsJws(token).getBody();
+		try {
+			return Jwts.parserBuilder().setSigningKey(getSignInKey()).build().parseClaimsJws(token).getBody();
+		}
+		catch (ExpiredJwtException e) {
+			throw new TokenExpiredException("Token is expired", e); // Replace with your custom exception
+		} catch (SignatureException e) {
+			throw new RuntimeException("Invalid token signature", e); // Replace with your custom exception
+		} catch (Exception e) {
+			throw new RuntimeException("Invalid token", e); // Replace with your custom exception
+		}
+
 	}
 	
 	private Key getSignInKey() {
 		byte[] keyBytes = Decoders.BASE64.decode(SECRET_KEY);
 		return Keys.hmacShaKeyFor(keyBytes);
 	}
+
+//	public String validateTokenAndGetUsername(final String token) {
+//		try {
+//			return verifier.verify(token).getSubject();
+//		} catch (final JWTVerificationException verificationEx) {
+//			log.warn("token invalid: {}", verificationEx.getMessage());
+//			return null;
+//		}
+//	}
 }

@@ -1,5 +1,6 @@
 package com.shopsense.mapper;
 
+import com.shopsense.entity.Customer;
 import com.shopsense.entity.Order;
 import com.shopsense.entity.OrderDetails;
 import com.shopsense.model.OrderDetailsDto;
@@ -36,12 +37,12 @@ public class OrderMapper {
                 order.getOrderDetails().stream().map(OrderDetailsMapper::toDTO).toList()
         );
     }
-    public static Order toEntity(OrderDto orderDTO) {
+    public static Order toEntity(OrderDto orderDTO, Customer customer) {
         Order order = new Order();
         order.setId(orderDTO.getId());
         order.setOrderDate(orderDTO.getOrderDate());
         order.setOrderTotal(orderDTO.getOrderTotal());
-        // Set customer separately in service layer
+        order.setCustomer(customer);
         order.setDiscount(orderDTO.getDiscount());
         order.setShippingCharge(orderDTO.getShippingCharge());
         order.setTax(orderDTO.getTax());
@@ -59,7 +60,7 @@ public class OrderMapper {
         order.setCardHolderName(orderDTO.getCardHolderName());
         order.setCardExpiryDate(orderDTO.getCardExpiryDate());
         order.setGatewayFee(orderDTO.getGatewayFee());
-        order.setOrderDetails(orderDTO.getOrderDetails().stream().map(OrderDetailsMapper::toEntity).toList());
+//        order.setOrderDetails(orderDTO.getOrderDetails().stream().map(OrderDetailsMapper::toEntity).toList());
         return order;
     }
 }

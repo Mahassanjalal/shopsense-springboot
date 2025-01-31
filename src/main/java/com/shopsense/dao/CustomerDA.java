@@ -1,6 +1,7 @@
 package com.shopsense.dao;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Random;
 
 import com.shopsense.entity.*;
@@ -201,9 +202,17 @@ public class CustomerDA {
 	}
 
 	public OrderDto placeOrder(OrderDto a) {
-		Order savedOrder = orderRepository.save(OrderMapper.toEntity(a));
-		sendEmail(a.getOrderDetails());
-		return OrderMapper.toDTO(savedOrder);
+		List<OrderDetailsDto> orderDetails = a.getOrderDetails();
+		Order savedOrder = orderRepository.save(OrderMapper.toEntity(a,
+				entityManager.getReference(Customer.class, a.getCustomerId())));
+		 orderDetailsRepository.saveAll(orderDetails.stream().map(
+				dto -> OrderDetailsMapper.toEntity(
+						dto, savedOrder,
+						entityManager.getReference(Product.class, dto.getProductId())
+				)).toList());
+
+//		sendEmail(a.getOrderDetails());
+		return OrderMapper.toDTO(Objects.requireNonNull(orderRepository.findById(savedOrder.getId()).orElse(null)));
 //		try {
 //			pst = db.get().prepareStatement(
 //					"INSERT INTO orders (order_date, order_total, customer_id, discount, shipping_charge, tax, shipping_street, shipping_city, shipping_post_code, shipping_state, shipping_country, status, sub_total, payment_status, payment_method, card_number, card_cvv, card_holder_name, card_expiry_date, gateway_fee) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",

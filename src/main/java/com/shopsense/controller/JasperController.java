@@ -23,8 +23,9 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
+@RestController
 public class JasperController {
 
 //	@Autowired

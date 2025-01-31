@@ -10,7 +10,7 @@ import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Integer> {
-    List<Product> findByCategory(String category);
+//    List<Product> findByCategoryContains(String category);
     List<Product> findBySellerId(int id);
     @Query(value = "SELECT p FROM Product p " +
             "JOIN p.seller s " + // Assuming the relationship is mapped correctly in Product

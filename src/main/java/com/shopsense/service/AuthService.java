@@ -1,5 +1,6 @@
 package com.shopsense.service;
 
+import com.shopsense.mapper.SellerMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -32,6 +33,9 @@ public class AuthService {
 	public AuthResponse login(AuthRequest a) {
 		authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(a.getEmail(), a.getPassword()));
 		var user = adminDA.findByEmail(a.getEmail());
+		if(user == null) {
+			throw new RuntimeException("User not found");
+		}
 		var token = jwtService.generateToken(user);
 		user.setPassword(null);
 		return AuthResponse.builder().status("success").token(token).user(user).build();

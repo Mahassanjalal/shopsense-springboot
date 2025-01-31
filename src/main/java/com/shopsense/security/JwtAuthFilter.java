@@ -28,24 +28,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
-
-//		java.util.Enumeration<String> headerNames = request.getHeaderNames();
-//		while (headerNames.hasMoreElements()) {
-//			String headerName = headerNames.nextElement();
-//			String headerValue = request.getHeader(headerName);
-//			System.out.println(headerName + ": " + headerValue);
-//		}
-
 		final String authHeader = request.getHeader("Authorization");
-		final String jwt;
-		final String userEmail;
-		
-		// if header is not valid we doFilter and return
 		if (authHeader == null || !authHeader.startsWith("Bearer ")) {
 			filterChain.doFilter(request, response);
 			return;
 		}
-
+		final String jwt;
+		final String userEmail;
 		// if header is valid bearer then extract token and validate
 		jwt = authHeader.substring(7);
 		userEmail = jwtService.extractUsername(jwt);
